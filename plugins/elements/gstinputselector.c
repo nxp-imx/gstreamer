@@ -166,6 +166,7 @@ struct _GstSelectorPad
   guint32 segment_seqnum;       /* sequence number of the current segment */
 
   gboolean events_pending;      /* TRUE if sticky events need to be updated */
+  gboolean flush_events_pending;/* unblock old active track */
 
   gboolean sending_cached_buffers;
   GQueue *cached_buffers;
@@ -346,6 +347,7 @@ gst_selector_pad_reset (GstSelectorPad * pad)
   pad->eos = FALSE;
   pad->eos_sent = FALSE;
   pad->events_pending = FALSE;
+  pad->flush_events_pending = FALSE;
   pad->discont = FALSE;
   pad->flushing = FALSE;
   pad->being_released = FALSE;
@@ -575,6 +577,8 @@ gst_selector_pad_event (GstPad * pad, GstObject * parent, GstEvent * event)
         GST_DEBUG_OBJECT (selpad, "unlock clock wait");
         gst_clock_id_unschedule (selpad->clock_id);
       }
+      if (selpad->flush_events_pending)
+        forward = TRUE;
       GST_INPUT_SELECTOR_BROADCAST (sel);
       break;
     case GST_EVENT_FLUSH_STOP:
@@ -1268,6 +1272,7 @@ gst_selector_pad_chain (GstPad * pad, GstObject * parent, GstBuffer * buf)
 
   res = gst_pad_push (sel->srcpad, buf);
   GST_LOG_OBJECT (pad, "Buffer %p forwarded result=%d", buf, res);
+  selpad->flush_events_pending = FALSE;
 
   GST_INPUT_SELECTOR_LOCK (sel);
 
@@ -1647,8 +1652,12 @@ gst_input_selector_maybe_commit_active_pad (GstInputSelector * sel)
   new->pushed = FALSE;
   new->events_pending = TRUE;
 
-  if (old)
+  if (old) {
     gst_pad_push_event (GST_PAD_CAST (old), gst_event_new_reconfigure ());
+    /* Old will be blocked on gst_pad_push() when set active pad in PAUSE
+     * state. Need flush when set active pad and then seek in PAUSE state */
+    old->flush_events_pending = TRUE;
+  }
 
   gst_pad_push_event (GST_PAD_CAST (new), gst_event_new_reconfigure ());
 
