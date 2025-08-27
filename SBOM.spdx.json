@@ -1,0 +1,89 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2025-08-24T08:06:14Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.20"
+  },
+  "name": "gstreamer-LF_6.12.34_2.1.0",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/134d72d4-0b7e-421a-843c-1da7f308b6b1",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-134d72d4-0b7e-421a-843c-1da7f308b6b1",
+      "name": "gstreamer",
+      "versionInfo": "LF_6.12.34_2.1.0",
+      "licenseConcluded": "(LGPL-2.1-or-later)",
+      "licenseDeclared": "(LGPL-2.1-or-later)",
+      "downloadLocation": "https://github.com/nxp-imx/gstreamer -b lf-6.12.34-2.1.0",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cdca1008-6a47-47c1-9a9f-efd281077b7f",
+      "name": "GStreamer",
+      "versionInfo": "1.26.0",
+      "licenseConcluded": "LGPL-2.1-or-later",
+      "licenseDeclared": "(GPL-3.0-or-later OR LGPL-2.1-or-later OR LGPL-2.0-or-later)",
+      "homepage": "https://gstreamer.freedesktop.org/",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: debian",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:debian_package:gstreamer1.0-plugins-good:1.26.0:1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:debian_package:gstreamer1.0-qt6:1.26.0:1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:debian_package:gst-plugins-good1.0:1.26.0:1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:deb/debian/gstreamer1.0@1.26.0-2",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:debian_package:gstreamer1.0-gtk3:1.26.0:1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:debian_package:gstreamer1.0-qt5:1.26.0:1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "6b58bf5f-8183-4960-aee1-7d579806f3dc",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-134d72d4-0b7e-421a-843c-1da7f308b6b1"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-134d72d4-0b7e-421a-843c-1da7f308b6b1",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cdca1008-6a47-47c1-9a9f-efd281077b7f"
+    }
+  ]
+}
