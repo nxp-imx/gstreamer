@@ -2227,6 +2227,11 @@ gst_base_parse_check_media (GstBaseParse * parse)
   if (caps)
     gst_caps_unref (caps);
 
+  /* Don't apply disable-clip for non-video parser */
+  if (!parse->priv->is_video) {
+    g_object_set (G_OBJECT(parse), "disable-clip", FALSE, NULL);
+  }
+
   parse->priv->checked_media = TRUE;
   GST_DEBUG_OBJECT (parse, "media is video: %d", parse->priv->is_video);
 }
